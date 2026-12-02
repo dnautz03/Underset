@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react'
+import { AnimatePresence, LazyMotion, MotionConfig, m, type Transition } from 'motion/react'
 import { AlertCircle, ArrowLeft, ArrowRight, ArrowUpRight, Check, LoaderCircle, Search } from 'lucide-react'
 import { Wordmark } from '@/components/Nav'
 import { DownloadCta } from '@/components/DownloadCta'
 import { primaryClass } from '@/components/Buttons'
 import { Footer } from '@/components/sections/Footer'
 import { HOME_URL } from '@/lib/links'
+import { useReducedMotion } from '@/lib/use-reduced-motion'
 import {
   choices, collectSets, dayBox, fmtDate, fmtRange, latestSet, pickArtist, presetFor, presetRange, shortTitle, shouldStop, todayIso,
   type Candidate, type Preset, type PreviewSet,
@@ -18,6 +20,18 @@ import {
  */
 
 const API = `${HOME_URL}api`
+
+// Same lazy-loaded animation features as the home page (App.tsx)
+const loadFeatures = () => import('./lib/motion-features').then((r) => r.default)
+const EASE = [0.16, 1, 0.3, 1] as const
+/** The sliding highlight behind the selected mode / period: a soft spring, no wobble. */
+const PILL: Transition = { type: 'spring', duration: 0.5, bounce: 0.12 }
+/** Content swapping in place: fades and drifts up a few pixels while the old one fades out. */
+const SWAP = {
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE, delay: 0.06 } },
+  exit: { opacity: 0, y: -4, transition: { duration: 0.18, ease: 'easeOut' } },
+} as const
 
 const ERRORS: Record<string, string> = {
   busy: 'A lot of people are searching right now. Try again in a minute.',
@@ -102,9 +116,22 @@ export default function TryPage() {
   const ids = !simple && includeIds
   const busy = phase.kind === 'looking' || phase.kind === 'searching'
 
+  const datesRef = useRef<HTMLDivElement>(null)
   const choosePreset = (key: Preset) => {
     setPreset(key)
-    if (key !== 'custom') setRange(presetRange(key, today))
+    if (key === 'custom') return
+    const next = presetRange(key, today)
+    // A quick settle on the date fields, so it's clear their values just changed
+    if ((next[0] !== range[0] || next[1] !== range[1]) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      datesRef.current?.animate(
+        [
+          { opacity: 0.35, transform: 'translateY(3px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      )
+    }
+    setRange(next)
   }
   const setDate = (which: 0 | 1, value: string) => {
     if (!value) return
@@ -183,7 +210,8 @@ export default function TryPage() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion strict features={loadFeatures}>
       <header className="border-b border-groove bg-night">
         <nav aria-label="Main" className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Wordmark href={HOME_URL} />
@@ -210,17 +238,18 @@ export default function TryPage() {
 
           <form onSubmit={onSubmit} className="plate rounded-2xl border border-groove p-5 sm:p-7 lg:col-span-7" noValidate>
             <div role="group" aria-label="Search mode" className="mb-6 grid grid-cols-2 gap-1 rounded-full border border-groove bg-deck p-1">
-              {(['simple', 'advanced'] as const).map((m) => (
+              {(['simple', 'advanced'] as const).map((key) => (
                 <button
-                  key={m}
+                  key={key}
                   type="button"
-                  aria-pressed={mode === m}
-                  onClick={() => setMode(m)}
-                  className={`min-h-10 touch-manipulation rounded-full font-label text-sm capitalize transition-colors ${
-                    mode === m ? 'bg-bone font-bold text-night' : 'text-dust hover:text-bone'
+                  aria-pressed={mode === key}
+                  onClick={() => setMode(key)}
+                  className={`relative min-h-10 touch-manipulation rounded-full font-label text-sm font-semibold capitalize transition-colors duration-300 ${
+                    mode === key ? 'text-night' : 'text-dust hover:text-bone'
                   }`}
                 >
-                  {m}
+                  {mode === key && <m.span layoutId="mode-pill" transition={PILL} className="absolute inset-0 rounded-full bg-bone" aria-hidden />}
+                  <span className="relative z-10">{key}</span>
                 </button>
               ))}
             </div>
@@ -287,76 +316,94 @@ export default function TryPage() {
               </div>
             )}
 
-            {simple ? (
-              <p className="mt-4 rounded-xl border border-dashed border-groove px-4 py-3 font-label text-sm text-dust">
-                Searches the <span className="text-bone">last 12 months</span>, counting{' '}
-                <span className="text-bone">released tracks only</span>. Want another period, or IDs too? Switch to{' '}
-                <button type="button" onClick={() => setMode('advanced')} className="text-bone underline decoration-groove underline-offset-4 hover:decoration-acid">
-                  Advanced
-                </button>
-                .
-              </p>
-            ) : (
-              <>
-                <fieldset className="mt-6">
-                  <legend className="font-label text-[11px] tracking-[0.06em] text-dust uppercase">Period</legend>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {PRESETS.map((p) => (
-                      <button
-                        key={p.key}
-                        type="button"
-                        aria-pressed={preset === p.key}
-                        onClick={() => choosePreset(p.key)}
-                        className={`min-h-11 touch-manipulation rounded-full border px-4 font-label text-sm transition-colors ${
-                          preset === p.key ? 'border-acid bg-acid font-bold text-night' : 'border-groove text-bone hover:border-dust'
-                        }`}
-                      >
-                        {p.label}
+            <AutoHeight className="mt-4">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {simple ? (
+                  <m.div key="simple" {...SWAP}>
+                    <p className="rounded-xl border border-dashed border-groove px-4 py-3 font-label text-sm text-dust">
+                      Searches the <span className="text-bone">last 12 months</span>, counting{' '}
+                      <span className="text-bone">released tracks only</span>. Want another period, or IDs too? Switch to{' '}
+                      <button type="button" onClick={() => setMode('advanced')} className="text-bone underline decoration-groove underline-offset-4 hover:decoration-acid">
+                        Advanced
                       </button>
-                    ))}
-                  </div>
-                  {preset === 'latest' ? (
-                    <p className="mt-3 flex min-h-[4.75rem] items-center rounded-xl border border-dashed border-groove px-4 font-label text-sm text-dust">
-                      Only the most recent set this DJ played, whatever its date.
+                      .
                     </p>
-                  ) : (
-                    <div className="mt-3 grid grid-cols-2 gap-3">
-                      <DateField label="From" value={start} min="2005-01-01" max={today} onChange={(v) => setDate(0, v)} />
-                      <DateField label="To" value={end} min="2005-01-01" max={today} onChange={(v) => setDate(1, v)} />
-                    </div>
-                  )}
-                </fieldset>
+                  </m.div>
+                ) : (
+                  <m.div key="advanced" {...SWAP} className="pt-2">
+                    <fieldset>
+                      <legend className="font-label text-[11px] tracking-[0.06em] text-dust uppercase">Period</legend>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {PRESETS.map((p) => (
+                          <button
+                            key={p.key}
+                            type="button"
+                            aria-pressed={preset === p.key}
+                            onClick={() => choosePreset(p.key)}
+                            className={`relative min-h-11 touch-manipulation rounded-full border px-4 font-label text-sm font-medium transition-colors duration-300 ${
+                              preset === p.key ? 'border-acid text-night' : 'border-groove text-bone hover:border-dust'
+                            }`}
+                          >
+                            {preset === p.key && (
+                              <m.span layoutId="period-pill" transition={PILL} className="absolute -inset-px rounded-full bg-acid" aria-hidden />
+                            )}
+                            <span className="relative z-10">{p.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                      {/* Both views are the same height, so swapping them only cross-fades */}
+                      <div className="relative mt-3 min-h-[4.75rem]">
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          {preset === 'latest' ? (
+                            <m.p
+                              key="latest"
+                              {...SWAP}
+                              className="flex min-h-[4.75rem] items-center rounded-xl border border-dashed border-groove px-4 font-label text-sm text-dust"
+                            >
+                              Only the most recent set this DJ played, whatever its date.
+                            </m.p>
+                          ) : (
+                            <m.div key="dates" {...SWAP} ref={datesRef} className="grid min-h-[4.75rem] grid-cols-2 gap-3">
+                              <DateField label="From" value={start} min="2005-01-01" max={today} onChange={(v) => setDate(0, v)} />
+                              <DateField label="To" value={end} min="2005-01-01" max={today} onChange={(v) => setDate(1, v)} />
+                            </m.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </fieldset>
 
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={includeIds}
-                  aria-labelledby="ids-label"
-                  aria-describedby="ids-detail"
-                  onClick={() => setIncludeIds((v) => !v)}
-                  className="mt-6 flex w-full touch-manipulation items-center justify-between gap-4 rounded-xl border border-groove px-4 py-3 text-left transition-colors hover:border-dust"
-                >
-                  <span>
-                    <span id="ids-label" className="block font-label text-sm text-bone">
-                      Include IDs and unreleased
-                    </span>
-                    <span id="ids-detail" className="block font-label text-xs text-dust">
-                      Count entries marked ID or (Unreleased) too
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden
-                    className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors ${includeIds ? 'border-acid bg-acid' : 'border-groove bg-deck'}`}
-                  >
-                    <span
-                      className={`absolute top-1/2 size-5 -translate-y-1/2 rounded-full transition-[left,background-color] duration-300 ease-out-expo ${
-                        includeIds ? 'left-6 bg-night' : 'left-1 bg-dust'
-                      }`}
-                    />
-                  </span>
-                </button>
-              </>
-            )}
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={includeIds}
+                      aria-labelledby="ids-label"
+                      aria-describedby="ids-detail"
+                      onClick={() => setIncludeIds((v) => !v)}
+                      className="mt-6 flex w-full touch-manipulation items-center justify-between gap-4 rounded-xl border border-groove px-4 py-3 text-left transition-colors hover:border-dust"
+                    >
+                      <span>
+                        <span id="ids-label" className="block font-label text-sm text-bone">
+                          Include IDs and unreleased
+                        </span>
+                        <span id="ids-detail" className="block font-label text-xs text-dust">
+                          Count entries marked ID or (Unreleased) too
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden
+                        className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors ${includeIds ? 'border-acid bg-acid' : 'border-groove bg-deck'}`}
+                      >
+                        <span
+                          className={`absolute top-1/2 size-5 -translate-y-1/2 rounded-full transition-[left,background-color] duration-300 ease-out-expo ${
+                            includeIds ? 'left-6 bg-night' : 'left-1 bg-dust'
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  </m.div>
+                )}
+              </AnimatePresence>
+            </AutoHeight>
 
             <button type="submit" disabled={busy} className={`mt-6 w-full disabled:opacity-70 ${primaryClass('lg')}`}>
               {busy ? (
@@ -384,7 +431,50 @@ export default function TryPage() {
       </main>
 
       <Footer home={HOME_URL} />
-    </>
+      </LazyMotion>
+    </MotionConfig>
+  )
+}
+
+/**
+ * Grows or shrinks smoothly to fit its content (here: Simple ↔ Advanced). Clips only while
+ * the height is moving, so focus outlines aren't cut off the rest of the time.
+ */
+function AutoHeight({ className, children }: { className?: string; children: ReactNode }) {
+  const inner = useRef<HTMLDivElement>(null)
+  const last = useRef<number | null>(null)
+  const [height, setHeight] = useState<number | 'auto'>('auto')
+  const [moving, setMoving] = useState(false)
+  const reduced = useReducedMotion()
+
+  useEffect(() => {
+    const el = inner.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      const h = el.offsetHeight
+      if (h === last.current) return
+      if (last.current !== null && !reduced) setMoving(true)
+      last.current = h
+      setHeight(h)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [reduced])
+
+  return (
+    <m.div
+      className={className}
+      initial={false}
+      animate={{ height }}
+      transition={reduced ? { duration: 0 } : { duration: 0.5, ease: EASE }}
+      onAnimationComplete={() => setMoving(false)}
+      style={{ overflow: moving ? 'hidden' : 'visible' }}
+    >
+      {/* flow-root keeps children's margins inside, so the measured height is the real one */}
+      <div ref={inner} className="relative flow-root">
+        {children}
+      </div>
+    </m.div>
   )
 }
 
