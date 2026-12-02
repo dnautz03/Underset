@@ -1,14 +1,12 @@
 # Underset
 
-Type a DJ's name and a period. Underset finds their sets on 1001Tracklists and gives you
+Type a DJ's name. Underset finds their sets on 1001Tracklists and gives you
 every track they played, without IDs, unreleased tracks or duplicates. You can save the list
 as a `.txt` file, and each track has Spotify / SoundCloud shortcuts so you can listen to it.
 
 Free desktop app for **Windows** and **macOS**.
 
-**Website:** https://underset.dnautz.workers.dev
-
-![Underset: type a DJ, pick a period, get every track](images/demo.gif)
+![Underset: type a DJ, get every track](images/demo.gif)
 
 ---
 
@@ -21,29 +19,40 @@ Go to **[Releases](../../releases/latest)** and download the file for your compu
 | Windows | **[Underset-Setup.exe](../../releases/latest/download/Underset-Setup.exe)** | Windows 10 (1809 or newer) or Windows 11 |
 | Mac | **[Underset-macOS.dmg](../../releases/latest/download/Underset-macOS.dmg)** | macOS 14 Sonoma or newer, Apple Silicon (M1–M4) or Intel |
 
-Each release lists the SHA-256 fingerprint of both files, so you can check your download
-was not changed.
+The release page lists the **SHA-256** fingerprint of each file, so you can check that your
+download was not changed.
 
 ---
 
 ## Windows
 
-1. Double-click `Underset-Setup.exe`.
+1. Double-click **Underset-Setup.exe**.
 2. The first time, Windows may show **"Windows protected your PC"**.
-   Click **More info** → **Run anyway**. Windows shows this for every new app without a paid
-   certificate. It does not mean a virus was found.
-3. Accept the terms and follow the installer. It needs no administrator password.
-4. Open Underset from the Start menu.
+   Click **More info** → **Run anyway**. *(Why: see below.)*
+3. Read and accept the terms, then click **Next** → **Install**. Underset opens when it's done.
 
-To remove it: **Settings** → **Apps** → **Underset** → **Uninstall**.
+The installer puts Underset only in your own user folder: it needs **no administrator
+password**, adds nothing that runs in the background and installs nothing else.
+To remove it: **Settings → Apps → Underset → Uninstall** (this also deletes its downloaded pages).
+
+### Is it safe? Why does Windows warn me?
+
+"Windows protected your PC" means **Windows doesn't know this program yet**. It does not mean a
+virus was found. Windows shows it for every new program that is not signed with a paid
+certificate and that few people have downloaded so far. When Microsoft Defender finds
+malware, it shows a different warning, removes the file and offers no "Run anyway" button.
+
+Want to check for yourself? Compare the file's SHA-256 with the one on the release page,
+scan it with your antivirus, or upload it to [virustotal.com](https://www.virustotal.com)
+before you run it.
 
 ---
 
 ## Mac
 
-1. Double-click `Underset-macOS.dmg` and accept the terms.
-2. Drag **Underset** into your **Applications** folder.
-3. Open Underset from **Applications**.
+1. Double-click **Underset-macOS.dmg**. A window opens with Underset and your Applications folder.
+2. Drag **Underset** onto **Applications**.
+3. Open **Applications** and double-click Underset.
 
 ### "Apple could not verify Underset is free of malware"
 
@@ -75,23 +84,23 @@ libraries): about **0.5 GB** to download, **1.5 GB** on disk. It asks before doi
 Click **Install** and wait a few minutes; the app then opens by itself. This happens only once,
 needs no administrator password and changes nothing else on your Mac.
 
-If you used Underset when it was called TrackFinder, your settings, cache and installed
-components carry over automatically, so there is no new download.
-
 ---
 
 ## How to use it
 
-1. Type the artist's name and pick a period (quick buttons or **Custom** for exact dates).
+1. Type the artist's name. **Simple** mode (the default) looks at the last 12 months and
+   keeps released tracks only.
 2. Click **Find tracks**.
 3. Sometimes 1001Tracklists asks you to prove you are human. A small window opens:
    answer the check there and Underset carries on by itself.
 4. Look through the sets, listen with the Spotify / SoundCloud icons, then click
    **Save list** to get a `.txt` with one *Artist – Title* per line.
 
-Turn on **Include IDs and unreleased** on the first page if you want those too.
+Want another period, only the latest set, or IDs and unreleased tracks too? Switch to
+**Advanced**: pick a period (quick buttons, **Latest** for the most recent set, or **Custom**
+for exact dates) and turn on **Include IDs and unreleased**. Underset remembers your choice.
 
-| 1. Pick the artist and period | 2. Underset reads the sets | 3. Every track, ready to save |
+| 1. Type the artist | 2. Underset reads the sets | 3. Every track, ready to save |
 |---|---|---|
 | ![Search](images/1-search.png) | ![Reading](images/2-reading.png) | ![Results](images/3-results.png) |
 
