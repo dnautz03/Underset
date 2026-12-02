@@ -22,7 +22,7 @@ export interface PreviewSet {
 }
 
 /** 'latest' = only the DJ's most recent set, whatever its date. */
-export type Preset = 'last30' | 'summer' | 'year' | 'latest' | 'custom'
+export type Preset = 'last30' | 'last12' | 'summer' | 'year' | 'latest' | 'custom'
 
 /** The earliest date the period fields allow (as in the desktop app). */
 export const FIRST_DAY = '2005-01-01'
@@ -112,6 +112,7 @@ export function presetRange(key: Exclude<Preset, 'custom'>, today: string): [str
   const year = Number(today.slice(0, 4))
   if (key === 'latest') return [FIRST_DAY, today]
   if (key === 'last30') return [addDays(today, -30), today]
+  if (key === 'last12') return [addDays(today, -365), today]
   if (key === 'summer') {
     const y = today >= iso(year, 6, 1) ? year : year - 1
     const end = iso(y, 8, 31)
@@ -122,7 +123,7 @@ export function presetRange(key: Exclude<Preset, 'custom'>, today: string): [str
 
 /** The preset whose range equals this one, else 'custom'. */
 export function presetFor(start: string, end: string, today: string): Preset {
-  for (const key of ['last30', 'summer', 'year'] as const) {
+  for (const key of ['last30', 'last12', 'summer', 'year'] as const) {
     const [s, e] = presetRange(key, today)
     if (s === start && e === end) return key
   }
