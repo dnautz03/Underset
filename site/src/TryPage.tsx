@@ -45,11 +45,15 @@ async function api<T>(path: string, signal: AbortSignal): Promise<T> {
 
 const PRESETS: { key: Preset; label: string }[] = [
   { key: 'last30', label: 'Last 30 days' },
+  { key: 'last12', label: 'Last 12 months' },
   { key: 'summer', label: 'This summer' },
   { key: 'year', label: 'This year' },
   { key: 'latest', label: 'Latest' },
   { key: 'custom', label: 'Custom' },
 ]
+
+/** Simple: just the name, last 12 months, released tracks only. Advanced: period and IDs too. */
+type Mode = 'simple' | 'advanced'
 
 type Phase =
   | { kind: 'idle' }
@@ -65,6 +69,7 @@ type Phase =
       skipped: number
       capped: boolean
       latest: boolean
+      includeIds: boolean
     }
 
 const n = (x: number) => x.toLocaleString('en-US')
@@ -75,8 +80,9 @@ export default function TryPage() {
   const [today, setToday] = useState('2026-11-27')
   const [name, setName] = useState('')
   const [artist, setArtist] = useState<Candidate | null>(null)
-  const [preset, setPreset] = useState<Preset>('summer')
-  const [range, setRange] = useState(() => presetRange('summer', '2026-11-27'))
+  const [mode, setMode] = useState<Mode>('simple')
+  const [preset, setPreset] = useState<Preset>('last12')
+  const [range, setRange] = useState(() => presetRange('last12', '2026-11-27'))
   const [includeIds, setIncludeIds] = useState(false)
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' })
   const [error, setError] = useState<string | null>(null)
@@ -86,11 +92,14 @@ export default function TryPage() {
   useEffect(() => {
     const t = todayIso()
     setToday(t)
-    setRange(presetRange('summer', t))
+    setRange(presetRange('last12', t))
     return () => run.current?.abort()
   }, [])
 
-  const [start, end] = range
+  // Simple mode ignores whatever is set under Advanced
+  const simple = mode === 'simple'
+  const [start, end] = simple ? presetRange('last12', today) : range
+  const ids = !simple && includeIds
   const busy = phase.kind === 'looking' || phase.kind === 'searching'
 
   const choosePreset = (key: Preset) => {
@@ -130,7 +139,7 @@ export default function TryPage() {
       }
 
       // "Latest": read result pages (newest first) only until the DJ's own most recent set shows up.
-      const latest = preset === 'latest'
+      const latest = !simple && preset === 'latest'
       const all: PreviewSet[] = []
       let capped = false
       setPhase({ kind: 'searching', found: 0, latest })
@@ -150,7 +159,7 @@ export default function TryPage() {
       }
       const newest = latest ? latestSet(all, who.name, today) : null
       const { sets, skipped } = latest ? { sets: newest ? [newest] : [], skipped: 0 } : collectSets(all, who.name, start, end)
-      setPhase({ kind: 'done', artist: who, start, end, sets, skipped, capped, latest })
+      setPhase({ kind: 'done', artist: who, start, end, sets, skipped, capped, latest, includeIds: ids })
       // Bring the results into view (the form fills the phone screen), then move focus there
       requestAnimationFrame(() => {
         const el = resultsRef.current
@@ -194,12 +203,28 @@ export default function TryPage() {
               <span className="plate text-acid">your DJ play?</span>
             </h1>
             <p className="plate mt-6 max-w-[44ch] text-[1.0625rem] leading-relaxed text-dust sm:text-[1.125rem]">
-              Pick a DJ and a period. You’ll see every set they played and how many of its tracks are identified.
-              The full track list, with Spotify and SoundCloud links, comes with the free app for your computer.
+              Type a DJ’s name. You’ll see every set they played in the last 12 months and how many of its tracks are
+              identified. The full track list, with Spotify and SoundCloud links, comes with the free app for your computer.
             </p>
           </div>
 
           <form onSubmit={onSubmit} className="plate rounded-2xl border border-groove p-5 sm:p-7 lg:col-span-7" noValidate>
+            <div role="group" aria-label="Search mode" className="mb-6 grid grid-cols-2 gap-1 rounded-full border border-groove bg-deck p-1">
+              {(['simple', 'advanced'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={mode === m}
+                  onClick={() => setMode(m)}
+                  className={`min-h-10 touch-manipulation rounded-full font-label text-sm capitalize transition-colors ${
+                    mode === m ? 'bg-bone font-bold text-night' : 'text-dust hover:text-bone'
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+
             <label htmlFor="artist" className="font-label text-[11px] tracking-[0.06em] text-dust uppercase">
               Artist
             </label>
@@ -262,63 +287,76 @@ export default function TryPage() {
               </div>
             )}
 
-            <fieldset className="mt-6">
-              <legend className="font-label text-[11px] tracking-[0.06em] text-dust uppercase">Period</legend>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {PRESETS.map((p) => (
-                  <button
-                    key={p.key}
-                    type="button"
-                    aria-pressed={preset === p.key}
-                    onClick={() => choosePreset(p.key)}
-                    className={`min-h-11 touch-manipulation rounded-full border px-4 font-label text-sm transition-colors ${
-                      preset === p.key ? 'border-acid bg-acid font-bold text-night' : 'border-groove text-bone hover:border-dust'
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-              {preset === 'latest' ? (
-                <p className="mt-3 flex min-h-[4.75rem] items-center rounded-xl border border-dashed border-groove px-4 font-label text-sm text-dust">
-                  Only the most recent set this DJ played, whatever its date.
-                </p>
-              ) : (
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  <DateField label="From" value={start} min="2005-01-01" max={today} onChange={(v) => setDate(0, v)} />
-                  <DateField label="To" value={end} min="2005-01-01" max={today} onChange={(v) => setDate(1, v)} />
-                </div>
-              )}
-            </fieldset>
+            {simple ? (
+              <p className="mt-4 rounded-xl border border-dashed border-groove px-4 py-3 font-label text-sm text-dust">
+                Searches the <span className="text-bone">last 12 months</span>, counting{' '}
+                <span className="text-bone">released tracks only</span>. Want another period, or IDs too? Switch to{' '}
+                <button type="button" onClick={() => setMode('advanced')} className="text-bone underline decoration-groove underline-offset-4 hover:decoration-acid">
+                  Advanced
+                </button>
+                .
+              </p>
+            ) : (
+              <>
+                <fieldset className="mt-6">
+                  <legend className="font-label text-[11px] tracking-[0.06em] text-dust uppercase">Period</legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {PRESETS.map((p) => (
+                      <button
+                        key={p.key}
+                        type="button"
+                        aria-pressed={preset === p.key}
+                        onClick={() => choosePreset(p.key)}
+                        className={`min-h-11 touch-manipulation rounded-full border px-4 font-label text-sm transition-colors ${
+                          preset === p.key ? 'border-acid bg-acid font-bold text-night' : 'border-groove text-bone hover:border-dust'
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  {preset === 'latest' ? (
+                    <p className="mt-3 flex min-h-[4.75rem] items-center rounded-xl border border-dashed border-groove px-4 font-label text-sm text-dust">
+                      Only the most recent set this DJ played, whatever its date.
+                    </p>
+                  ) : (
+                    <div className="mt-3 grid grid-cols-2 gap-3">
+                      <DateField label="From" value={start} min="2005-01-01" max={today} onChange={(v) => setDate(0, v)} />
+                      <DateField label="To" value={end} min="2005-01-01" max={today} onChange={(v) => setDate(1, v)} />
+                    </div>
+                  )}
+                </fieldset>
 
-            <button
-              type="button"
-              role="switch"
-              aria-checked={includeIds}
-              aria-labelledby="ids-label"
-              aria-describedby="ids-detail"
-              onClick={() => setIncludeIds((v) => !v)}
-              className="mt-6 flex w-full touch-manipulation items-center justify-between gap-4 rounded-xl border border-groove px-4 py-3 text-left transition-colors hover:border-dust"
-            >
-              <span>
-                <span id="ids-label" className="block font-label text-sm text-bone">
-                  Include IDs and unreleased
-                </span>
-                <span id="ids-detail" className="block font-label text-xs text-dust">
-                  Count entries marked ID or (Unreleased) too
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors ${includeIds ? 'border-acid bg-acid' : 'border-groove bg-deck'}`}
-              >
-                <span
-                  className={`absolute top-1/2 size-5 -translate-y-1/2 rounded-full transition-[left,background-color] duration-300 ease-out-expo ${
-                    includeIds ? 'left-6 bg-night' : 'left-1 bg-dust'
-                  }`}
-                />
-              </span>
-            </button>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={includeIds}
+                  aria-labelledby="ids-label"
+                  aria-describedby="ids-detail"
+                  onClick={() => setIncludeIds((v) => !v)}
+                  className="mt-6 flex w-full touch-manipulation items-center justify-between gap-4 rounded-xl border border-groove px-4 py-3 text-left transition-colors hover:border-dust"
+                >
+                  <span>
+                    <span id="ids-label" className="block font-label text-sm text-bone">
+                      Include IDs and unreleased
+                    </span>
+                    <span id="ids-detail" className="block font-label text-xs text-dust">
+                      Count entries marked ID or (Unreleased) too
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors ${includeIds ? 'border-acid bg-acid' : 'border-groove bg-deck'}`}
+                  >
+                    <span
+                      className={`absolute top-1/2 size-5 -translate-y-1/2 rounded-full transition-[left,background-color] duration-300 ease-out-expo ${
+                        includeIds ? 'left-6 bg-night' : 'left-1 bg-dust'
+                      }`}
+                    />
+                  </span>
+                </button>
+              </>
+            )}
 
             <button type="submit" disabled={busy} className={`mt-6 w-full disabled:opacity-70 ${primaryClass('lg')}`}>
               {busy ? (
@@ -341,7 +379,7 @@ export default function TryPage() {
         </section>
 
         {phase.kind === 'done' && (
-          <Results ref={resultsRef} {...phase} includeIds={includeIds} onRetry={() => document.getElementById('artist')?.focus()} />
+          <Results ref={resultsRef} {...phase} onRetry={() => document.getElementById('artist')?.focus()} />
         )}
       </main>
 

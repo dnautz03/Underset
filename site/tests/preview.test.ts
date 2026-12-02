@@ -84,6 +84,8 @@ test('picks an artist only when unambiguous', () => {
 
 test('period presets', () => {
   assert.deepEqual(presetRange('last30', '2026-11-27'), ['2026-10-28', '2026-11-27'])
+  assert.deepEqual(presetRange('last12', '2026-11-27'), ['2025-11-27', '2026-11-27'])
+  assert.equal(presetFor('2025-11-27', '2026-11-27', '2026-11-27'), 'last12')
   assert.deepEqual(presetRange('summer', '2026-11-27'), ['2026-06-01', '2026-08-31'])
   assert.deepEqual(presetRange('summer', '2026-07-10'), ['2026-06-01', '2026-07-10'])
   assert.deepEqual(presetRange('summer', '2026-03-01'), ['2025-06-01', '2025-08-31'])
