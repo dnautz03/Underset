@@ -12,11 +12,11 @@ const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) }
  * - Cloudflare Pages (default): site served from the root, base "/".
  * - GitHub Pages: build with BASE_PATH=/Underset/.
  * SITE_URL sets the public address used for canonical/og:url, absolute
- * share-image URLs and sitemap.xml (defaults to the workers.dev address).
+ * share-image URLs and sitemap.xml (defaults to https://underset.dev).
  */
 const base = process.env.BASE_PATH ?? '/'
-// Live address; override with SITE_URL (e.g. after adding a custom domain).
-const siteUrl = (process.env.SITE_URL ?? 'https://underset.dnautz.workers.dev').replace(/\/+$/, '')
+// Live address; override with SITE_URL if the site ever moves.
+const siteUrl = (process.env.SITE_URL ?? 'https://underset.dev').replace(/\/+$/, '')
 
 const TITLE = 'Underset — Free DJ Tracklist Finder for Windows & Mac'
 const GUIDE_TITLE = 'Install Underset — Windows & macOS guide'

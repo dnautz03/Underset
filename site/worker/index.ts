@@ -1,6 +1,6 @@
 /**
- * Underset site Worker. Static pages come from ./dist (assets); this script only
- * answers /api/* for the live preview at /try/:
+ * Underset site Worker. Static pages come from ./dist (assets). This script sends old
+ * addresses to https://underset.dev and answers /api/* for the live preview at /try/:
  *
  *   GET /api/artists?q=<name>           -> artist candidates (1001Tracklists artist search)
  *   GET /api/sets?q=<name>&page=<n>     -> one page of that DJ's sets (tracklist search)
@@ -22,7 +22,7 @@ interface Env {
   PACER: DurableObjectNamespace<Pacer>
 }
 
-const USER_AGENT = 'Underset/0.2.0 (web preview; +https://underset.dnautz.workers.dev/try/)'
+const USER_AGENT = 'Underset/0.3.0 (web preview; +https://underset.dev/try/)'
 const GAP_MS = 8000 // robots.txt Crawl-delay
 const MAX_WAIT_MS = 24000 // more than 3 visitors ahead in the queue: answer "busy" instead of queueing
 const CACHE_SECONDS = 3600
@@ -106,10 +106,27 @@ async function handle(url: URL, env: Env): Promise<unknown> {
   throw new ApiError('bad_request')
 }
 
+/** The one public address. The old workers.dev address and www. redirect here. */
+const HOME = 'underset.dev'
+// Only these exact hosts: branch previews (<id>-underset.dnautz.workers.dev) keep working.
+const OLD_HOSTS = new Set(['underset.dnautz.workers.dev', `www.${HOME}`])
+
+/** The same basic hardening as public/_headers, for pages that pass through this script. */
+function withHeaders(res: Response): Response {
+  const out = new Response(res.body, res)
+  out.headers.set('X-Content-Type-Options', 'nosniff')
+  out.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  out.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  out.headers.set('X-Frame-Options', 'DENY')
+  return out
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url)
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
+    // Permanent redirect, same path and query, so old links and search results land on the new address
+    if (OLD_HOSTS.has(url.hostname)) return Response.redirect(`https://${HOME}${url.pathname}${url.search}`, 301)
+    if (!url.pathname.startsWith('/api/')) return withHeaders(await env.ASSETS.fetch(request))
     if (request.method !== 'GET') return json({ error: 'bad_request' }, 405)
     // Only the site's own pages may use the API (it is not a public proxy).
     const site = request.headers.get('sec-fetch-site')

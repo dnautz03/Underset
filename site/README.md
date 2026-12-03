@@ -31,7 +31,7 @@ Connect the repo `dnautz03/Underset` in Cloudflare → Workers & Pages → Creat
 | Deploy command | `npx wrangler deploy` (default) |
 | Non-production branch deploy command | default |
 | Root directory / Path (advanced) | `site` |
-| Build variable (optional) | `SITE_URL` — only needed to override the default `https://underset.dnautz.workers.dev` |
+| Build variable (optional) | `SITE_URL` — only needed to override the default `https://underset.dev` |
 
 `wrangler.jsonc` tells Cloudflare to serve `dist/` as static assets (no server code).
 Node 22 comes from `.nvmrc`. `public/_headers` sets long caching for hashed assets and

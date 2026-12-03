@@ -16,7 +16,7 @@
 - License: freeware; the app is not open source.
 
 ## Links
-- Live preview (works on phones): https://underset.dnautz.workers.dev/try/
-- Install guide (Windows SmartScreen and macOS security warnings): https://underset.dnautz.workers.dev/download/
+- Live preview (works on phones): https://underset.dev/try/
+- Install guide (Windows SmartScreen and macOS security warnings): https://underset.dev/download/
 - Download (latest release): https://github.com/dnautz03/Underset/releases/latest
 - Source page and instructions: https://github.com/dnautz03/Underset
