@@ -94,7 +94,8 @@ needs no administrator password and changes nothing else on your Mac.
 3. Sometimes 1001Tracklists asks you to prove you are human. A small window opens:
    answer the check there and Underset carries on by itself.
 4. Look through the sets, listen with the Spotify / SoundCloud icons, then click
-   **Save list** to get a `.txt` with one *Artist – Title* per line.
+   **Save list** to get a `.txt` with one *Artist – Title* per line. Listening to the set
+   recording? Turn on **Timestamps** to see when each track plays in the set.
 
 Want another period, only the latest set, or IDs and unreleased tracks too? Switch to
 **Advanced**: pick a period (quick buttons, **Latest** for the most recent set, or **Custom**
