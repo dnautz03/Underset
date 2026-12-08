@@ -86,10 +86,50 @@ Rules
 | Section | One authored moment |
 |---|---|
 | Problem / Solution | The Underset story: a DJ plays out at the decks (head nods, platters spin at 124 BPM, sound rings) → sets pile up month by month (JUN–SEP) → an arrow from every month merges into one → a single tracklist fills in, each track tagged with its month, IDs and repeats struck out. Horizontal on desktop, vertical on phones |
+| Product story (`#discover`) | Sticky scroll. Copy scrolls on the left; on the right one Underset window stays pinned and plays four chapters — Hidden Gems → Discovery Mode → Crates → Release Radar. The gem's artwork (`layoutId="hero-art"`) travels from the list, to the Discovery card, into the Afterhours crate. Phones: each chapter is its copy plus its own stage, looping while on screen. See "Product story" below |
+| Track Intelligence | A row opens into the track's profile (In your history, Details, Sets), bars grow |
+| Your DNA | Groove fingerprint: one ring a month, grey = discovered, acid = kept. Personality line from the app |
+| Follow DJs & My Feed | Follow flips to Following; the three feed item kinds fall in |
 | Features (`#features`) | Laid out as a tracklist: index · cue, title, note, icon. Rows rise in; on hover a fill sweeps in, the title turns acid and each icon does its own move |
 | How it works (`#how-it-works`) | Progress line fills with scroll; each step has a small looping illustration (typing a DJ name, range chips, a playing list). Abstract on purpose — real screenshots go beside them when available |
-| Final CTA | A record spins slowly with light parallax; signal grid behind |
+| Local-first | Typographic only: a full-width statement, then two ledgers — what stays on your computer, what Underset asks the internet for |
+| Final CTA | "Your next favourite track awaits." A record spins slowly with light parallax; signal grid behind |
 | Footer | Wordmark, GitHub link, copyright, non-affiliation note |
+
+## Product story
+
+Order on the page: Hero → Problem/Solution (DJ → tracklist) → **Product story** → Track Intelligence → Your DNA → Follow DJs → How it works → Features → Local-first → Final CTA → FAQ → Footer.
+
+Truth rules: everything shown exists in Underset 0.6.0 (`underset-source`): Gem Score 0–100 and its reason (`discovery/gems.py`), Discovery controls (Previous · Crate · Like · Listened · Next, no audio), radar states and the "Possible release on Apple Music → It's this one" flow (`ui/pages.py`), exports TXT/CSV/TSV/JSON/HTML — **no M3U** (`services/exports.py`), feed item kinds, DNA personalities. The radar and the feed only check while the app is open; the copy says so. Names and numbers are invented and the data is labelled "Example" where it could be mistaken for real.
+
+Files
+- `components/sections/Story.tsx` — layout (sticky desktop / stacked phones), chapter nav
+- `components/story/useStory.ts` — `useStoryProgress` (scroll → chapter + beat), `useBeatLoop` (phones)
+- `components/story/chapters.ts` — copy and beat counts
+- `components/story/Stage.tsx` — the window: sidebar + scene switch, one `LayoutGroup` per stage
+- `components/story/scenes/*` — one file per chapter, each a pure function of `beat`
+- `components/story/parts.tsx`, `Artwork.tsx` — sidebar, Gem diamond, track name, monogram artwork (the app's own fallback palette)
+- `lib/story-data.ts` — example data; `lib/motion.ts` — motion tokens
+
+Scroll architecture
+- Native scroll, `position: sticky`, no hijacking. `useScroll({ offset: ['start center', 'end center'] })` over the copy column gives 0–1; `× 4` picks the chapter, the remainder picks the beat. Beats play across 10–80% of a chapter so the first state is seen whole and the payoff holds.
+- React state changes only when chapter/beat change; scenes animate between states themselves, so scrolling backwards plays the same states in reverse (QA: forward and reverse screenshots are pixel-identical).
+- The copy column carries `pb-[35svh]` so the stage stays pinned until the radar's "Released" has been seen.
+- Stages are illustrations (`aria-hidden`); the copy is real prerendered HTML. Only the layout in use renders a stage, after hydration (desktop: in an idle moment after load; phones: as each comes near). A same-size placeholder keeps the layout still.
+
+## Motion system
+
+| Token (`lib/motion.ts`) | Value | Use |
+|---|---|---|
+| `EASE` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances, rows, copy |
+| `EASE_IN_OUT` | `cubic-bezier(0.65, 0, 0.35, 1)` | Things that travel (DNA rings, radar groove) |
+| `SPRING.glide` | stiffness 260, damping 32 | Layout moves, the shared artwork, carousel |
+| `SPRING.soft` | stiffness 320, damping 26 | Menus and panels arriving (slight overshoot) |
+| `SPRING.pop` | stiffness 520, damping 16 | Feedback: heart, counters, badges, score diamond |
+| `DUR` | fast 0.3 s · base 0.55 s · scene 0.7 s | Hover · rows · scene cross-fade |
+| `STAGGER` | 60 ms | Rows in a list |
+
+Three clocks, never mixed on one property: **scroll** chooses the state, **time** plays feedback inside it (springs, the radar sweep), **hover** is CSS only. Animations use transform/opacity; the few height animations are on small, contained panels. Looping CSS (radar sweep) pauses off screen. `prefers-reduced-motion`: Motion jumps straight to each state, phone stages show their last beat, loops stop.
 
 ## Live preview (`/try/`)
 

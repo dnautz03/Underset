@@ -49,9 +49,9 @@ export function FinalCta() {
       <div className="relative mx-auto max-w-[90rem] px-5 py-28 sm:px-8 sm:py-36 lg:px-12 lg:py-48">
         <WordsReveal
           id="cta-title"
-          text="Your next set starts here."
+          text="Your next favourite track awaits."
           accentFrom={3}
-          className="max-w-[12ch] text-[clamp(2.9rem,10vw,7rem)] uppercase"
+          className="max-w-[9.5ch] text-[clamp(2.9rem,9vw,6rem)] uppercase"
         />
         <m.div
           initial={{ opacity: 0, y: 16 }}
@@ -59,9 +59,10 @@ export function FinalCta() {
           viewport={{ once: true, margin: '0px 0px -10% 0px' }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.35 }}
         >
-          <p className="plate mt-8 w-fit max-w-[30ch] text-[1.125rem] leading-relaxed text-dust sm:text-[1.25rem]">
-            Spend less time searching and more time discovering music.
+          <p className="plate mt-8 w-fit max-w-[30ch] text-[1.125rem] leading-relaxed text-bone sm:text-[1.25rem]">
+            Less digging. More mixing.
           </p>
+          <p className="plate mt-3 w-fit text-dust">Free for Windows and macOS.</p>
           <div className="mt-10 flex flex-wrap items-start gap-4">
             <DownloadCta />
           </div>

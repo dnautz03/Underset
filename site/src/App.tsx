@@ -6,6 +6,11 @@ import { FinalCta } from './components/sections/FinalCta'
 import { Footer } from './components/sections/Footer'
 import { HowItWorks } from './components/sections/HowItWorks'
 import { ProblemSolution } from './components/sections/ProblemSolution'
+import { DjDna } from './components/sections/DjDna'
+import { FollowFeed } from './components/sections/FollowFeed'
+import { LocalFirst } from './components/sections/LocalFirst'
+import { Story } from './components/sections/Story'
+import { TrackIntelligence } from './components/sections/TrackIntelligence'
 import { SignalGrid } from './components/ui/signal-grid'
 import { Nav } from './components/Nav'
 
@@ -26,8 +31,13 @@ export default function App() {
       <main id="main">
         <Hero />
         <ProblemSolution />
-        <Features />
+        <Story />
+        <TrackIntelligence />
+        <DjDna />
+        <FollowFeed />
         <HowItWorks />
+        <Features />
+        <LocalFirst />
         <FinalCta />
         <Faq />
       </main>

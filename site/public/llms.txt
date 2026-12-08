@@ -6,13 +6,21 @@
 - Search by DJ / artist name and pick a period (quick ranges or exact custom dates).
 - Merges all of that DJ's sets in the period into one list.
 - Leaves out IDs, unreleased tracks and duplicates by default (optional: include them).
-- Spotify and SoundCloud shortcuts for tracks that are linked there.
-- Saves the list as a .txt file, one "Artist – Title" per line.
+- Timestamps: when each track plays in the set recording.
+- Opens identified tracks on Spotify, SoundCloud or Apple Music (no audio plays inside the app).
+- Library: every track found is kept locally, with likes, crates, notes, tags and search history.
+- Hidden Gems: a 0–100 Gem Score from your own history (rarity in the sets you read, number of DJs, DJs you follow, freshness, your taste), each with a one-line reason. Rarity is local, not global.
+- Discovery Mode: go through tracks one at a time (a search's tracks, or Hidden Gems rarest first); like, crate, mark listened, next.
+- Follow DJs / My Feed: new sets of followed DJs, IDs that got identified, possible releases. Checked at start-up and every few hours while the app is open.
+- Release Radar: watch IDs and unreleased tracks; states Unidentified → Awaiting release → Released. Possible releases are found on Apple Music and confirmed by you. Only checks while the app is open.
+- Your DNA: statistics about how you dig, month by month (discovered vs. kept, top DJs, labels, genres, a "personality" after 25 kept tracks).
+- Export a list or a crate as TXT, CSV, TSV, JSON or HTML (not M3U: Underset has no audio files).
+- Updates itself (one restart).
 
 ## Facts
-- Price: free for personal use. No account needed.
+- Price: free for personal use. No account needed. Library stored locally on your computer.
 - Platforms: Windows 10 (1809+) and Windows 11; macOS 14 Sonoma or newer (Apple Silicon and Intel). No mobile app; a web preview (any device) lists a DJ's sets in a period with identified-track counts, without track names.
-- Data source: public pages of 1001Tracklists. Not affiliated with 1001Tracklists, Spotify or SoundCloud.
+- Data source: public pages of 1001Tracklists. Optional Apple iTunes Search lookups (artist and title only). Not affiliated with 1001Tracklists, Spotify, SoundCloud or Apple.
 - License: freeware; the app is not open source.
 
 ## Links

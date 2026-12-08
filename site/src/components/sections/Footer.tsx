@@ -18,7 +18,7 @@ export function Footer({ home }: { home?: string }) {
             <GithubMark className="size-4" />
             Underset on GitHub
           </a>
-          <p>© 2026 Underset · Not affiliated with 1001Tracklists, Spotify or SoundCloud.</p>
+          <p>© 2026 Underset · Not affiliated with 1001Tracklists, Spotify, SoundCloud or Apple.</p>
         </div>
       </div>
     </footer>

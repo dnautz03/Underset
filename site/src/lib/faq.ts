@@ -1,4 +1,4 @@
-/** Shared by the FAQ section and the FAQPage structured data. Facts from the README. */
+/** Shared by the FAQ section and the FAQPage structured data. Facts from the README and Underset 0.6.0. */
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'Is Underset free?',
@@ -21,8 +21,20 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'By default they are left out, so you get each track once. If you want them, turn on "Include IDs and unreleased" before you search.',
   },
   {
-    q: 'Can I listen to the tracks and keep the list?',
-    a: 'Tracks that are linked on Spotify or SoundCloud get a shortcut to listen there. You can save the whole list as a .txt file, one "Artist – Title" per line.',
+    q: 'Can I listen to the tracks and keep them?',
+    a: 'Underset does not play audio itself: each identified track opens on Spotify, SoundCloud or Apple Music. Like tracks, sort them into your own crates, and export a list or a crate as TXT, CSV, TSV, JSON or HTML.',
+  },
+  {
+    q: 'What are Hidden Gems?',
+    a: 'Every track you find gets a Gem Score from 0 to 100, worked out from your own history: how rarely it shows up in the sets you have read, how many DJs play it, and whether a DJ you follow does. Hidden Gems lists your rarest tracks first, each with the reason it scored. Rare means rare in your history, not in the whole world.',
+  },
+  {
+    q: 'How does Release Radar work?',
+    a: 'Add IDs and unreleased tracks to the radar. While Underset is open it re-reads their tracklists, to see if an ID got a name, and looks identified tracks up on Apple Music. A match is shown as a possible release, and you confirm it. It does not check while the app is closed.',
+  },
+  {
+    q: 'Do I need an account? Where is my data?',
+    a: 'No account. Your library, likes, crates, notes, search history and feed are stored on your computer. Underset reads public tracklists on 1001Tracklists and, unless you turn it off, sends artist and title to Apple\'s public search for artwork and release dates.',
   },
   {
     q: 'Can I use it on my phone?',

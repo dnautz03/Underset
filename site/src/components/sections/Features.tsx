@@ -1,17 +1,17 @@
 import { m } from 'motion/react'
-import { CalendarRange, Disc3, FileText, Headphones, Laptop, ListFilter, type LucideIcon } from 'lucide-react'
+import { CalendarRange, Clock3, FileText, Headphones, Laptop, ListFilter, type LucideIcon } from 'lucide-react'
 import { EASE, WordsReveal } from '@/components/ui/words-reveal'
 
 type Feature = { title: string; text: string; icon: LucideIcon; motion: string; stamp: string }
 
 /* Laid out like a tracklist: cue time, track, note. Each icon has its own hover move. */
 const FEATURES: Feature[] = [
-  { title: 'Discover tracks', text: 'Find the music your favourite DJs play, from their public tracklists on 1001Tracklists.', icon: Disc3, motion: 'ic-spin', stamp: '0:00' },
-  { title: 'Explore any time period', text: 'From a weekend to an entire year.', icon: CalendarRange, motion: 'ic-pop', stamp: '0:06' },
-  { title: 'Less noise, more music', text: 'Filter out IDs and duplicate tracks.', icon: ListFilter, motion: 'ic-squeeze', stamp: '0:12' },
-  { title: 'Keep digging', text: 'Jump to Spotify or SoundCloud for tracks linked there.', icon: Headphones, motion: 'ic-bob', stamp: '0:18' },
-  { title: 'Make it yours', text: 'Export your selection as a TXT file.', icon: FileText, motion: 'ic-drop', stamp: '0:24' },
-  { title: 'Free to use', text: 'Available for Windows and macOS.', icon: Laptop, motion: 'ic-pop', stamp: '0:30' },
+  { title: 'Any period', text: 'From a weekend to a whole year, or only the latest set.', icon: CalendarRange, motion: 'ic-pop', stamp: '0:00' },
+  { title: 'Less noise, more music', text: 'IDs and repeated tracks are left out, unless you want them.', icon: ListFilter, motion: 'ic-squeeze', stamp: '0:06' },
+  { title: 'Timestamps', text: 'Listening to the set recording? See when each track plays.', icon: Clock3, motion: 'ic-spin', stamp: '0:12' },
+  { title: 'Keep digging', text: 'Open any identified track on Spotify, SoundCloud or Apple Music.', icon: Headphones, motion: 'ic-bob', stamp: '0:18' },
+  { title: 'Make it yours', text: 'Export a list or a crate as TXT, CSV, TSV, JSON or HTML.', icon: FileText, motion: 'ic-drop', stamp: '0:24' },
+  { title: 'Free, and it updates itself', text: 'Windows and macOS. New versions install with one restart.', icon: Laptop, motion: 'ic-pop', stamp: '0:30' },
 ]
 
 export function Features() {
@@ -35,7 +35,7 @@ export function Features() {
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.25 }}
         >
-          Everything you need to go from a DJ&apos;s tracklists to your next selection.
+          The details that make a long dig short.
         </m.p>
       </div>
 

@@ -18,7 +18,7 @@ const base = process.env.BASE_PATH ?? '/'
 // Live address; override with SITE_URL if the site ever moves.
 const siteUrl = (process.env.SITE_URL ?? 'https://underset.dev').replace(/\/+$/, '')
 
-const TITLE = 'Underset — Free DJ Tracklist Finder for Windows & Mac'
+const TITLE = 'Underset — Free DJ Tracklist Finder & Music Discovery App'
 const GUIDE_TITLE = 'Install Underset — Windows & macOS guide'
 const GUIDE_DESCRIPTION = 'What the Windows and macOS warnings mean, and how to open Underset in a minute.'
 const TRY_TITLE = 'Try Underset — See every set a DJ played'
@@ -28,7 +28,7 @@ const pages = {
   download: fileURLToPath(new URL('./download/index.html', import.meta.url)),
   try: fileURLToPath(new URL('./try/index.html', import.meta.url)),
 }
-const SHARE_DESCRIPTION = 'Underset finds every track a DJ played, from their tracklists, in one clean list. Free for Windows and Mac.'
+const SHARE_DESCRIPTION = 'Every track your favourite DJs play, in one clean list. Then the rare ones, your crates and the unreleased ones. Free for Windows and Mac.'
 
 // Preload the display font so the hero headline paints in its real face sooner.
 function preloadDisplayFont(): Plugin {
@@ -85,7 +85,7 @@ function seo(): Plugin {
         name: 'Underset',
         alternateName: ['Underset app', 'Underset DJ tracklist finder'],
         description:
-          'Free desktop app that finds the tracks a DJ played in their sets over a chosen period, from public tracklists on 1001Tracklists. Removes IDs and duplicates, links to Spotify and SoundCloud, and exports a TXT list.',
+          'Free desktop app that finds the tracks a DJ played in their sets over a chosen period, from public tracklists on 1001Tracklists. Removes IDs and duplicates, ranks the rarest tracks in your history (Hidden Gems), goes through them one by one (Discovery Mode), keeps likes and crates in a local library, follows DJs, watches unreleased tracks (Release Radar), and exports TXT, CSV, TSV, JSON or HTML.',
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'Windows 10, Windows 11, macOS 14 or later',
         isAccessibleForFree: true,

@@ -556,3 +556,23 @@ html[data-os='mac'] .os-mac { display: block; }
 html:not([data-os]) .os-tab-windows,
 html[data-os='windows'] .os-tab-windows,
 html[data-os='mac'] .os-tab-mac { background: var(--color-acid); color: var(--color-night); }
+
+/* ───────── Product story ───────── */
+/* Release Radar: a hairline turning over record grooves, only while the scene is on screen */
+.radar-sweep { animation: spin 7s linear infinite; animation-play-state: paused; }
+.radar-sweep[data-running='true'] { animation-play-state: running; }
+.radar-ping {
+  fill: none;
+  stroke: var(--color-acid);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPing 1.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes radarPing {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(4.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep, .radar-ping { animation: none !important; }
+}
