@@ -77,7 +77,7 @@ export function Story() {
                       chapter === i ? 'text-bone' : 'text-dust group-hover:text-bone',
                     )}
                   >
-                    <span className="tabular-nums">{String(i + 1).padStart(2, '0')}</span> {c.label}
+                    {c.label}
                   </span>
                 </button>
               ))}
@@ -97,7 +97,7 @@ function ChapterCopy({ chapter, index, active, phone }: { chapter: Chapter; inde
     >
       <div className={cn('transition-opacity duration-500 ease-out-expo lg:opacity-30', active && 'lg:opacity-100')}>
         <p className="plate w-fit font-label text-xs tracking-[0.06em] text-dust uppercase">
-          <span className="text-acid tabular-nums">{String(index + 1).padStart(2, '0')}</span> · {chapter.label}
+          <span className="text-acid">{chapter.label}</span>
         </p>
         <h3 id={`ch-${chapter.key}`} className="type-display mt-5 max-w-[11ch] text-[clamp(2.25rem,7vw,4rem)] uppercase lg:text-[min(4rem,4.4vw)]">
           <span className="plate">{chapter.title}</span>
