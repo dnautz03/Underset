@@ -45,11 +45,12 @@ Research note: the reference sites (Apple, Revolut, Duolingo, Linear, Raycast, S
 | Scroll → chapter/beat, phone loop | `src/components/story/useStory.ts` |
 | Stage + scenes | `src/components/story/Stage.tsx`, `parts.tsx`, `Artwork.tsx`, `chapters.ts`, `scenes/{Gems,Discovery,Crates,Radar}Scene.tsx` |
 | Secondary features | `sections/TrackIntelligence.tsx`, `DjDna.tsx`, `FollowFeed.tsx` |
-| Local-first | `sections/LocalFirst.tsx` |
-| Updated | `App.tsx` (order), `Features.tsx` (v0.6 details), `FinalCta.tsx`, `Footer.tsx`, `lib/faq.ts`, `index.html`, `vite.config.ts` (title, description, JSON-LD), `public/llms.txt`, `index.css` (radar keyframes), `DESIGN.md` |
+| Updated | `App.tsx` (order), `FinalCta.tsx`, `Footer.tsx`, `lib/faq.ts`, `index.html`, `vite.config.ts` (title, description, JSON-LD), `public/llms.txt`, `index.css` (radar keyframes), `DESIGN.md` |
 | Hooks | `src/lib/use-media.ts` (`useMedia`, `useHydrated`, `useIdle`) |
 
 Dependencies added: **none** (Motion already covers layout/shared-element, scroll and springs).
+
+Later removed at the owner's request to shorten the page: "Built for the diggers" (Features) and "Your discoveries stay yours" (Local-first). Privacy facts remain in the FAQ.
 
 ## 4. Acceptance criteria and results
 

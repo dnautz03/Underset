@@ -90,15 +90,13 @@ Rules
 | Track Intelligence | A row opens into the track's profile (In your history, Details, Sets), bars grow |
 | Your DNA | Groove fingerprint: one ring a month, grey = discovered, acid = kept. Personality line from the app |
 | Follow DJs & My Feed | Follow flips to Following; the three feed item kinds fall in |
-| Features (`#features`) | Laid out as a tracklist: index · cue, title, note, icon. Rows rise in; on hover a fill sweeps in, the title turns acid and each icon does its own move |
 | How it works (`#how-it-works`) | Progress line fills with scroll; each step has a small looping illustration (typing a DJ name, range chips, a playing list). Abstract on purpose — real screenshots go beside them when available |
-| Local-first | Typographic only: a full-width statement, then two ledgers — what stays on your computer, what Underset asks the internet for |
 | Final CTA | "Your next favourite track awaits." A record spins slowly with light parallax; signal grid behind |
 | Footer | Wordmark, GitHub link, copyright, non-affiliation note |
 
 ## Product story
 
-Order on the page: Hero → Problem/Solution (DJ → tracklist) → **Product story** → Track Intelligence → Your DNA → Follow DJs → How it works → Features → Local-first → Final CTA → FAQ → Footer.
+Order on the page: Hero → Problem/Solution (DJ → tracklist) → **Product story** → Track Intelligence → Your DNA → Follow DJs → How it works → Final CTA → FAQ → Footer.
 
 Truth rules: everything shown exists in Underset 0.6.0 (`underset-source`): Gem Score 0–100 and its reason (`discovery/gems.py`), Discovery controls (Previous · Crate · Like · Listened · Next, no audio), radar states and the "Possible release on Apple Music → It's this one" flow (`ui/pages.py`), exports TXT/CSV/TSV/JSON/HTML — **no M3U** (`services/exports.py`), feed item kinds, DNA personalities. The radar and the feed only check while the app is open; the copy says so. Names and numbers are invented and the data is labelled "Example" where it could be mistaken for real.
 

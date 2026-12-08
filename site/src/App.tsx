@@ -1,14 +1,12 @@
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { Hero } from './components/Hero'
 import { Faq } from './components/sections/Faq'
-import { Features } from './components/sections/Features'
 import { FinalCta } from './components/sections/FinalCta'
 import { Footer } from './components/sections/Footer'
 import { HowItWorks } from './components/sections/HowItWorks'
 import { ProblemSolution } from './components/sections/ProblemSolution'
 import { DjDna } from './components/sections/DjDna'
 import { FollowFeed } from './components/sections/FollowFeed'
-import { LocalFirst } from './components/sections/LocalFirst'
 import { Story } from './components/sections/Story'
 import { TrackIntelligence } from './components/sections/TrackIntelligence'
 import { SignalGrid } from './components/ui/signal-grid'
@@ -36,8 +34,6 @@ export default function App() {
         <DjDna />
         <FollowFeed />
         <HowItWorks />
-        <Features />
-        <LocalFirst />
         <FinalCta />
         <Faq />
       </main>
