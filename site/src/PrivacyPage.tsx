@@ -44,7 +44,7 @@ export default function PrivacyPage() {
 
           <Section title="Who is responsible">
             <p>
-              Underset is made by an independent developer, <strong className="text-bone">dnautz03</strong> (a private
+              Underset is made by an independent developer, <strong className="text-bone">Dan Hristache</strong> (a private
               person, not a company), based in Bucharest, Romania, who is the controller of the personal data
               described here. For any question or request about your data, write to{' '}
               <a href={`mailto:${CONTACT}`} className="text-bone underline decoration-groove underline-offset-4 hover:decoration-acid">
