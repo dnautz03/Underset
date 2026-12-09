@@ -236,7 +236,7 @@ export default function TryPage() {
             </p>
           </div>
 
-          <form onSubmit={onSubmit} className="plate rounded-2xl border border-groove p-5 sm:p-7 lg:col-span-7" noValidate>
+          <form onSubmit={onSubmit} className="ph-no-capture plate rounded-2xl border border-groove p-5 sm:p-7 lg:col-span-7" noValidate>
             <div role="group" aria-label="Search mode" className="mb-6 grid grid-cols-2 gap-1 rounded-full border border-groove bg-deck p-1">
               {(['simple', 'advanced'] as const).map((key) => (
                 <button
@@ -522,7 +522,7 @@ function Results(props: {
   const tracks = sets.reduce((sum, s) => sum + ((includeIds ? s.total : s.ided) ?? 0), 0)
 
   return (
-    <section ref={props.ref} tabIndex={-1} aria-labelledby="results-title" className="border-t border-groove pt-12 pb-20 outline-none sm:pt-16">
+    <section ref={props.ref} tabIndex={-1} aria-labelledby="results-title" className="ph-no-capture border-t border-groove pt-12 pb-20 outline-none sm:pt-16">
       <p className="plate w-fit font-label text-xs tracking-[0.06em] text-dust uppercase">
         {artist.name} · {latest ? 'Latest set' : fmtRange(props.start, props.end)}
       </p>
