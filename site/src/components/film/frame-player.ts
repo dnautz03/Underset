@@ -5,8 +5,8 @@ import type { FilmVariant } from '@/lib/films'
  *
  * Loading: frames are fetched coarse to fine (every 16th, then 8th, 4th, 2nd, all), so the
  * whole film can be scrubbed after a few percent of the bytes and sharpens as the rest arrive.
- * The last two passes wait until the visitor scrolls (refine()).
- * On a weak connection, with Save-Data or little memory, only every 4th frame is fetched.
+ * The last two passes follow the first ones (or start at once when the visitor scrolls).
+ * With Data Saver on, only every 2nd frame is fetched.
  *
  * Memory: fetched frames stay as compressed blobs (the whole film is a few MB). Only the frames
  * around the current one are decoded into bitmaps, at the size the canvas needs (never above the
@@ -46,9 +46,15 @@ function edgeColour(bmp: Bitmap): string {
   return `rgb(${best[0]} ${best[1]} ${best[2]})`
 }
 
+/**
+ * Only the visitor's own Data Saver choice thins the film (every 2nd frame). Not the browser's
+ * connection estimate (effectiveType): Chrome often reports "3g" on a good connection, and
+ * thinning on that made the films play at a few frames a second for everyone it misjudged.
+ * Slow connections are already served by the coarse-to-fine order.
+ */
 export function constrained() {
-  const n = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number }
-  return Boolean(n.connection?.saveData || /(^|-)(2g|3g)$/.test(n.connection?.effectiveType ?? '') || (n.deviceMemory ?? 8) <= 2)
+  const n = navigator as Navigator & { connection?: { saveData?: boolean } }
+  return Boolean(n.connection?.saveData)
 }
 
 export class FramePlayer {
@@ -73,17 +79,17 @@ export class FramePlayer {
   ) {
     this.ctx = canvas.getContext('2d', { alpha: false })!
     this.blobs = new Array(v.frames)
-    this.stride = light ? 4 : 1
+    this.stride = light ? 2 : 1
     // coarse to fine, each pass in order
     // Every 16th, 8th and 4th frame first: the whole film, scrubbable, for about a quarter of
-    // its bytes. The rest (every 2nd, then all) only once the visitor scrolls: someone who
-    // reads the first screen and leaves never downloads the whole film.
+    // its bytes. Then the rest (every 2nd, then all), as soon as that pass is in or the visitor
+    // scrolls, whichever comes first; frames near the playhead always go first.
     const order: number[] = []
     const fine: number[] = []
     const seen = new Set<number>()
     for (const step of [16, 8, 4, 2, 1]) {
       if (step < this.stride) break
-      for (let i = 0; i < v.frames; i += step) if (!seen.has(i)) seen.add(i), (step >= 4 ? order : fine).push(i)
+      for (let i = 0; i < v.frames; i += step) if (!seen.has(i)) seen.add(i), (step >= Math.max(4, this.stride) ? order : fine).push(i)
     }
     if (!seen.has(v.frames - 1)) order.push(v.frames - 1)
     this.queue = order
@@ -168,6 +174,9 @@ export class FramePlayer {
       }
       if (Math.abs(i - this.target) <= WINDOW) this.decodeAround()
     }
+    // the scrubbable pass is in: go on with the rest without waiting for a scroll, so the film
+    // is whole by the time the visitor plays it
+    if (!this.dead && !this.queue.length && this.fine.length) this.refine()
   }
 
   private decodeAround() {
