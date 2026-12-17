@@ -3,6 +3,7 @@ import { ArrowDownToLine, ArrowLeft, Check, Copy, ShieldCheck, TriangleAlert } f
 import { AppleMark, GithubMark, WindowsMark, primaryClass } from '@/components/Buttons'
 import { Wordmark } from '@/components/Nav'
 import { Footer } from '@/components/sections/Footer'
+import { DownloadCta } from '@/components/DownloadCta'
 import { DOWNLOAD_URL, HOME_URL, REPO_URL, FILE, type Os } from '@/lib/links'
 
 /**
@@ -78,6 +79,19 @@ export default function DownloadPage() {
               registered with Microsoft or Apple, because that registration costs money every year. Follow the steps
               below once and the warning never comes back.
             </p>
+          </div>
+
+          {/* Phones only (html[data-platform=mobile], set before first paint) */}
+          <div className="phone-note lg:col-span-12">
+            <div className="rounded-2xl border border-groove p-6">
+              <p className="font-semibold text-bone">You’re on a phone.</p>
+              <p className="mt-2 max-w-[46ch] text-[0.9375rem] text-dust">
+                Underset is a desktop app for Windows and macOS. Send yourself the link and download it on your computer.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <DownloadCta size="sm" />
+              </div>
+            </div>
           </div>
 
           <aside className="self-end lg:col-span-4">
@@ -399,7 +413,7 @@ function MacAlert() {
         Apple could not verify “Underset” is free of malware that may harm your Mac or compromise your privacy.
       </p>
       <div className="mt-4 grid gap-2 text-[0.8125rem] font-medium">
-        <span className={`rounded-lg bg-[#0a84ff] py-1.5 text-white ${hit}`}>Done</span>
+        <span className={`rounded-lg bg-[#0071e3] py-1.5 text-white ${hit}`}>Done</span>
         <span className="rounded-lg bg-[#48484a] py-1.5">Move to Trash</span>
       </div>
     </div>
@@ -441,7 +455,7 @@ function MacConfirm() {
         Apple is not able to verify that it is free from malware. Only open it if you got it from a source you trust.
       </p>
       <div className="mt-4 grid gap-2 text-[0.8125rem] font-medium">
-        <span className={`rounded-lg bg-[#0a84ff] py-1.5 text-white ${hit}`}>Open Anyway</span>
+        <span className={`rounded-lg bg-[#0071e3] py-1.5 text-white ${hit}`}>Open Anyway</span>
         <span className="rounded-lg bg-[#48484a] py-1.5">Cancel</span>
       </div>
     </div>

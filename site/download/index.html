@@ -18,6 +18,8 @@
           var p = (d.platform || n.platform || '').toLowerCase()
           var mac = /mac|iphone|ipad|ipod/.test(p) || /mac os x|iphone|ipad/i.test(ua)
           document.documentElement.setAttribute('data-os', q === 'mac' || q === 'windows' ? q : mac ? 'mac' : 'windows')
+          var phone = d.mobile || /android|iphone|ipad|ipod|mobile/i.test(ua) || (/mac/.test(p) && n.maxTouchPoints > 1)
+          if (phone) document.documentElement.setAttribute('data-platform', 'mobile')
         } catch (e) {}
       })()
     </script>
@@ -26,7 +28,7 @@
       name="description"
       content="How to open Underset the first time: what the Windows SmartScreen and macOS security warnings mean, and how to get past them in a minute."
     />
-    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%3Crect width="32" height="32" rx="7" fill="%230b0c0a"/%3E%3Cg fill="%23c8ff2e"%3E%3Crect x="5" y="12" width="4" height="8" rx="1.5"/%3E%3Crect x="11" y="6" width="4" height="20" rx="1.5"/%3E%3Crect x="17" y="9" width="4" height="14" rx="1.5"/%3E%3Crect x="23" y="13" width="4" height="6" rx="1.5"/%3E%3C/g%3E%3C/svg%3E' />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <div id="root"></div>

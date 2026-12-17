@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p . && vite build && npm run build:ssr && node scripts/prerender.mjs dist/index.html dist-ssr/entry-server.js && node scripts/prerender.mjs dist/download/index.html dist-ssr/entry-server.js download && node scripts/prerender.mjs dist/try/index.html dist-ssr/entry-server.js try && node scripts/prerender.mjs dist/privacy/index.html dist-ssr/entry-server.js privacy",
+    "build": "tsc -p . && vite build && npm run build:ssr && node scripts/prerender.mjs --all dist dist-ssr/entry-server.js",
     "preview": "vite preview",
     "build:local": "tsc -p . && vite build --mode standalone && npm run build:ssr && node scripts/prerender.mjs preview/index.html dist-ssr/entry-server.js",
     "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr --logLevel warn",
@@ -13,13 +13,15 @@
     "check:worker": "tsc -p worker"
   },
   "dependencies": {
+    "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.79.0",
     "motion": "^14.14.0",
     "node-html-parser": "^6.1.13",
     "posthog-js": "1.458.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261127.1",

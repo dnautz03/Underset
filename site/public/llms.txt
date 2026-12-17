@@ -1,30 +1,43 @@
 # Underset
 
-> Free desktop app for Windows and macOS that finds the tracks your favourite DJs play. Type a DJ's name and a period; Underset reads their public tracklists on 1001Tracklists and gives you one clean list of every track they played.
+> Underset is a free desktop app for Windows and macOS that finds the tracks your favourite DJs play. Type a DJ's name and a period; Underset reads their public tracklists on 1001Tracklists and gives you one clean list of every track they played. Then it helps you dig further: the rarest tracks first (Hidden Gems), one track at a time (Discovery Mode), crates of your own (Crates), unreleased tracks to watch (Release Radar) and a picture of how you dig (DJ DNA).
 
-## What it does
-- Search by DJ / artist name and pick a period (quick ranges or exact custom dates).
-- Merges all of that DJ's sets in the period into one list.
-- Leaves out IDs, unreleased tracks and duplicates by default (optional: include them).
-- Timestamps: when each track plays in the set recording.
-- Opens identified tracks on Spotify, SoundCloud or Apple Music (no audio plays inside the app).
-- Library: every track found is kept locally, with likes, crates, notes, tags and search history.
-- Hidden Gems: a 0–100 Gem Score from your own history (rarity in the sets you read, number of DJs, DJs you follow, freshness, your taste), each with a one-line reason. Rarity is local, not global.
-- Discovery Mode: go through tracks one at a time (a search's tracks, or Hidden Gems rarest first); like, crate, mark listened, next.
-- Follow DJs / My Feed: new sets of followed DJs, IDs that got identified, possible releases. Checked at start-up and every few hours while the app is open.
-- Release Radar: watch IDs and unreleased tracks; states Unidentified → Awaiting release → Released. Possible releases are found on Apple Music and confirmed by you. Only checks while the app is open.
-- Your DNA: statistics about how you dig, month by month (discovered vs. kept, top DJs, labels, genres, a "personality" after 25 kept tracks).
-- Export a list or a crate as TXT, CSV, TSV, JSON or HTML (not M3U: Underset has no audio files).
-- Updates itself (one restart).
+Base URL: https://underset.dev/
 
-## Facts
-- Price: free for personal use. No account needed. Library stored locally on your computer.
-- Platforms: Windows 10 (1809+) and Windows 11; macOS 14 Sonoma or newer (Apple Silicon and Intel). No mobile app; a web preview (any device) lists a DJ's sets in a period with identified-track counts, without track names.
-- Data source: public pages of 1001Tracklists. Optional Apple iTunes Search lookups (artist and title only). Not affiliated with 1001Tracklists, Spotify, SoundCloud or Apple.
+Key facts:
+
+- Price: free for personal use. No account, no subscription.
+- Platforms: Windows 10 (version 1809 or newer) and Windows 11; macOS 14 Sonoma or newer, on Apple Silicon and Intel. There is no mobile app; the live preview works on any device.
+- Data: public tracklist pages on 1001Tracklists; optional Apple iTunes Search lookups (artist and title only) for Release Radar. Your library stays on your computer.
+- No audio plays inside the app: identified tracks open on Spotify, SoundCloud or Apple Music.
 - License: freeware; the app is not open source.
 
-## Links
-- Live preview (works on phones): https://underset.dev/try/
-- Install guide (Windows SmartScreen and macOS security warnings): https://underset.dev/download/
-- Download (latest release): https://github.com/dnautz03/Underset/releases/latest
-- Source page and instructions: https://github.com/dnautz03/Underset
+## Features
+
+- [Discovery Mode](https://underset.dev/features/discovery-mode/): go through tracks one at a time (a search's tracks, or Hidden Gems rarest first); like, crate, mark listened, next.
+- [Hidden Gems](https://underset.dev/features/hidden-gems/): a 0–100 Gem Score from your own history (rarity in the sets you read, how many DJs played it, DJs you follow, freshness, your taste), each with a one-line reason. Rarity is local to your history, not global.
+- [Release Radar](https://underset.dev/features/release-radar/): watch IDs and unreleased tracks; each moves from Unidentified to Awaiting release to Released. Possible releases are found on Apple Music and confirmed by you. Checks only while the app is open.
+- [Crates](https://underset.dev/features/crates/): sort found tracks into crates of your own, with likes, notes and tags; export a list or a crate as TXT, CSV, TSV, JSON or HTML (not M3U: Underset has no audio files).
+- [DJ DNA](https://underset.dev/features/dj-dna/): statistics about how you dig, month by month (tracks discovered and kept, top DJs, labels, genres), and a personality after 25 kept tracks. Called "Your DNA" inside the app. Worked out on your own computer.
+
+## What else it does
+
+- Search by DJ or artist name and pick a period (quick ranges or exact custom dates); all of that DJ's sets in the period are merged into one list.
+- IDs, unreleased tracks and duplicates are left out by default (optional: include them).
+- Timestamps: when each track plays in the set recording.
+- Follow DJs / My Feed: new sets from followed DJs, IDs that got identified, possible releases. Checked at start-up and every few hours while the app is open.
+- Library: every track found is kept locally, with search history.
+- Updates itself (one restart).
+
+## Get it
+
+- [Download and install guide](https://underset.dev/download/): starts the right file for Windows or macOS and explains the one-time Windows SmartScreen and macOS security warnings (the app is not signed with a paid certificate).
+- [Live preview](https://underset.dev/try/): see every set a DJ played in a period, with how many tracks are identified, on any device. No download.
+- [Latest release on GitHub](https://github.com/dnautz03/Underset/releases/latest): the installer files.
+
+## Optional
+
+- [Home page](https://underset.dev/): overview and FAQ.
+- [Privacy policy](https://underset.dev/privacy/): what the app and the site collect, and how to change your choice.
+- [GitHub page](https://github.com/dnautz03/Underset): instructions and release notes.
+- [TikTok](https://www.tiktok.com/@undersetapp): the only social account.

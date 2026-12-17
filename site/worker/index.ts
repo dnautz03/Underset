@@ -118,6 +118,9 @@ function withHeaders(res: Response): Response {
   out.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
   out.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
   out.headers.set('X-Frame-Options', 'DENY')
+  out.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
+  out.headers.set('Cross-Origin-Opener-Policy', 'same-origin')
+  out.headers.set('Content-Security-Policy', "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests")
   return out
 }
 

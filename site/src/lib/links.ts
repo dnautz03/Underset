@@ -17,3 +17,6 @@ export function guideUrl(os?: Os) {
 
 /** The live preview: see a DJ's sets from the phone, no download. */
 export const TRY_URL = `${HOME_URL}try/`
+
+/** Underset on TikTok: the only social account. */
+export const TIKTOK_URL = 'https://www.tiktok.com/@undersetapp'

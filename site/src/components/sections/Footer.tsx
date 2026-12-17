@@ -35,7 +35,7 @@ export function Footer({ home }: { home?: string }) {
               </button>
             )}
           </div>
-          <p>© 2026 Underset · Not affiliated with 1001Tracklists, Spotify, SoundCloud or Apple.</p>
+          <p>© 2026 Underset</p>
         </div>
       </div>
       <PrivacyBanner />
